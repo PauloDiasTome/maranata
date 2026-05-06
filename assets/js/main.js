@@ -37,12 +37,32 @@ document.addEventListener('DOMContentLoaded', () => {
 
   window.addEventListener('scroll', setActiveLink, { passive: true });
 
-  // Mobile menu toggle (placeholder - menu colapsa só mostrando o ícone)
+  // Mobile menu toggle
   const toggle = document.querySelector('.nav-toggle');
   const navList = document.querySelector('.navbar ul');
   if (toggle && navList) {
-    toggle.addEventListener('click', () => {
-      navList.classList.toggle('open');
+    const closeMenu = () => {
+      navList.classList.remove('open');
+      toggle.classList.remove('is-open');
+      toggle.setAttribute('aria-expanded', 'false');
+    };
+
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const open = navList.classList.toggle('open');
+      toggle.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+
+    navList.querySelectorAll('a').forEach((a) => {
+      a.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!navList.contains(e.target) && !toggle.contains(e.target)) {
+        closeMenu();
+      }
     });
   }
 });

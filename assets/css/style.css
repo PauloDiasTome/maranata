@@ -738,9 +738,51 @@ img {
 @media (max-width: 768px) {
   .navbar ul {
     display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    margin: 0;
+    padding: 14px 24px 22px 24px;
+    background: rgba(10, 1, 24, 0.96);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+  }
+  .navbar ul.open {
+    display: flex;
+    animation: nav-slide 0.25s ease-out;
+  }
+  .navbar ul li {
+    width: 100%;
+  }
+  .navbar ul .nav-link {
+    display: block;
+    padding: 14px 4px;
+    font-size: 15px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  }
+  .navbar ul li:last-child .nav-link {
+    border-bottom: none;
+  }
+  .nav-link.active::after {
+    display: none;
+  }
+  .nav-link.active {
+    color: var(--color-primary);
+  }
+  @keyframes nav-slide {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
   }
   .nav-toggle {
     display: inline-flex;
+  }
+  .nav-toggle.is-open i::before {
+    content: "\f659"; /* bi-x-lg */
   }
   #hero {
     padding: 100px 0 60px 0;

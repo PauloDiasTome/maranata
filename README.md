@@ -53,6 +53,5 @@ http://localhost/maranata
 
 ## TODOs
 
-- [ ] Adicionar favicon próprio em `assets/img/favicon.png`
 - [ ] Confirmar horários reais dos encontros
-- [ ] Adicionar logo personalizado (atualmente usa apenas a letra "M")
+- [ ] Adicionar logo personalizado (atualmente usa apenas a letra "M" estilizada — também serve como favicon SVG em `assets/img/favicon.svg`)
