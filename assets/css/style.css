@@ -1,0 +1,772 @@
+/* =========================================================
+   Maranata — Ministério Jovem IPR Irerê
+   Identidade: roxo profundo + amarelo neon · vibe energética
+   ========================================================= */
+
+:root {
+  --color-bg: #0a0118;
+  --color-surface: #14062b;
+  --color-surface-2: #1d0a3d;
+  --color-text: #f5f3ff;
+  --color-text-dim: #a39db8;
+  --color-text-muted: #6b6585;
+
+  --color-primary: #fbbf24;       /* amarelo neon */
+  --color-primary-glow: #fde047;
+  --color-accent: #a855f7;        /* roxo */
+  --color-accent-glow: #c084fc;
+  --color-pink: #ec4899;          /* rosa para gradients */
+
+  --gradient-brand: linear-gradient(135deg, #a855f7 0%, #ec4899 50%, #fbbf24 100%);
+  --gradient-cta: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --container: 1140px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ============================
+   Header
+============================ */
+
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 18px 0;
+  background: rgba(10, 1, 24, 0.7);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+#header .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--gradient-brand);
+  color: #fff;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 18px;
+  box-shadow: 0 8px 22px rgba(168, 85, 247, 0.45);
+}
+
+.logo-mark-sm {
+  width: 28px;
+  height: 28px;
+  font-size: 14px;
+  border-radius: 8px;
+}
+
+.logo-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.5px;
+  color: #fff;
+}
+
+.navbar ul {
+  display: flex;
+  gap: 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  position: relative;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-text-dim);
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #fff;
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-primary);
+  border-radius: 2px;
+}
+
+.nav-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ============================
+   Buttons
+============================ */
+
+.btn-primary,
+.btn-secondary,
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 26px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  text-decoration: none;
+}
+
+.btn-primary {
+  background: var(--gradient-cta);
+  color: #1a0a05;
+  box-shadow: 0 12px 30px rgba(251, 191, 36, 0.35);
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(251, 191, 36, 0.5);
+}
+
+.btn-secondary {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--color-text-dim);
+  border-color: rgba(255, 255, 255, 0.15);
+}
+
+.btn-ghost:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================
+   Hero
+============================ */
+
+#hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 120px 0 80px 0;
+  overflow: hidden;
+  background: var(--color-bg);
+}
+
+.hero-slideshow {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  animation: hero-cycle 40s infinite;
+  will-change: opacity, transform;
+}
+
+.hero-slide:nth-child(1)  { animation-delay:  0s; background-image: url("../img/photos/maranata-03.jpg"); }
+.hero-slide:nth-child(2)  { animation-delay:  4s; background-image: url("../img/photos/maranata-04.jpg"); }
+.hero-slide:nth-child(3)  { animation-delay:  8s; background-image: url("../img/photos/maranata-06.jpg"); }
+.hero-slide:nth-child(4)  { animation-delay: 12s; background-image: url("../img/photos/maranata-07.jpg"); }
+.hero-slide:nth-child(5)  { animation-delay: 16s; background-image: url("../img/photos/maranata-01.jpg"); }
+.hero-slide:nth-child(6)  { animation-delay: 20s; background-image: url("../img/photos/maranata-02.jpg"); }
+.hero-slide:nth-child(7)  { animation-delay: 24s; background-image: url("../img/photos/maranata-08.jpg"); }
+.hero-slide:nth-child(8)  { animation-delay: 28s; background-image: url("../img/photos/maranata-09.jpg"); }
+.hero-slide:nth-child(9)  { animation-delay: 32s; background-image: url("../img/photos/maranata-10.jpg"); }
+.hero-slide:nth-child(10) { animation-delay: 36s; background-image: url("../img/photos/maranata-05.jpg"); }
+
+@keyframes hero-cycle {
+  0%    { opacity: 0; transform: scale(1.04); }
+  2.5%  { opacity: 1; }
+  10%   { opacity: 1; }
+  12.5% { opacity: 0; transform: scale(1); }
+  100%  { opacity: 0; transform: scale(1); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(10, 1, 24, 0.82) 0%, rgba(20, 6, 43, 0.65) 50%, rgba(10, 1, 24, 0.9) 100%),
+    radial-gradient(ellipse at center, transparent 0%, rgba(10, 1, 24, 0.55) 85%);
+}
+
+.hero-bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.45;
+  pointer-events: none;
+  z-index: 1;
+  animation: blob-float 12s ease-in-out infinite;
+}
+
+.hero-bg-blob-1 {
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(circle, var(--color-accent), transparent 70%);
+  top: -160px;
+  right: -120px;
+}
+
+.hero-bg-blob-2 {
+  width: 460px;
+  height: 460px;
+  background: radial-gradient(circle, var(--color-pink), transparent 70%);
+  bottom: -180px;
+  left: -120px;
+  animation-delay: -4s;
+}
+
+@keyframes blob-float {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%      { transform: translate(20px, 30px) scale(1.05); }
+}
+
+.hero-container {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 18px;
+  border-radius: var(--radius-pill);
+  background: rgba(168, 85, 247, 0.12);
+  border: 1px solid rgba(168, 85, 247, 0.35);
+  color: var(--color-accent-glow);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  margin-bottom: 28px;
+}
+
+.hero-eyebrow i {
+  color: var(--color-primary);
+}
+
+#hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(64px, 14vw, 156px);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -3px;
+  margin: 0 0 24px 0;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 80px rgba(168, 85, 247, 0.3);
+}
+
+.hero-tagline {
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text-dim);
+  max-width: 580px;
+  margin: 0 auto 40px auto;
+}
+
+.hero-tagline strong {
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+}
+
+/* ============================
+   Section header
+============================ */
+
+.section-header {
+  text-align: center;
+  max-width: 640px;
+  margin: 0 auto 50px auto;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.section-header h2 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -1px;
+  color: #fff;
+  margin: 0 0 14px 0;
+}
+
+.section-header h2 span {
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.section-header p {
+  color: var(--color-text-dim);
+  font-size: 16px;
+  margin: 0;
+}
+
+/* ============================
+   Encontros
+============================ */
+
+#encontros {
+  padding: 100px 0;
+  position: relative;
+}
+
+.encontros-grid {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 20px;
+}
+
+.encontro-card {
+  position: relative;
+  padding: 30px 26px;
+  background: var(--color-surface);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.encontro-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(168, 85, 247, 0.08), transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.encontro-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(168, 85, 247, 0.4);
+  box-shadow: 0 22px 50px rgba(168, 85, 247, 0.18);
+}
+
+.encontro-card:hover::before {
+  opacity: 1;
+}
+
+.encontro-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.encontro-featured {
+  background: linear-gradient(135deg, var(--color-surface-2) 0%, var(--color-surface) 100%);
+  border-color: rgba(251, 191, 36, 0.35);
+}
+
+.encontro-featured:hover {
+  border-color: rgba(251, 191, 36, 0.7);
+  box-shadow: 0 22px 50px rgba(251, 191, 36, 0.2);
+}
+
+.encontro-badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #1a0a05;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+.encontro-day {
+  color: var(--color-accent-glow);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2.5px;
+  margin-bottom: 6px;
+}
+
+.encontro-time {
+  font-family: var(--font-display);
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.encontro-card h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 8px 0;
+}
+
+.encontro-card p {
+  color: var(--color-text-dim);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 18px 0;
+}
+
+.encontro-place {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.encontro-place i {
+  color: var(--color-primary);
+  font-size: 14px;
+}
+
+/* ============================
+   Destaque (banner)
+============================ */
+
+#destaque {
+  padding: 60px 0;
+}
+
+.destaque-banner {
+  position: relative;
+  min-height: 380px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 32px;
+  background-image: url("../img/photos/maranata-05.jpg");
+  background-size: cover;
+  background-position: center;
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  box-shadow: 0 30px 70px rgba(10, 1, 24, 0.5);
+}
+
+.destaque-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, rgba(168, 85, 247, 0.55) 0%, rgba(236, 72, 153, 0.35) 50%, rgba(10, 1, 24, 0.85) 100%);
+}
+
+.destaque-content {
+  position: relative;
+  z-index: 1;
+  max-width: 620px;
+}
+
+.destaque-content blockquote {
+  font-family: var(--font-display);
+  font-size: clamp(26px, 4vw, 40px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.5px;
+  color: #fff;
+  margin: 0 0 18px 0;
+  text-shadow: 0 4px 24px rgba(10, 1, 24, 0.6);
+}
+
+.destaque-content blockquote span {
+  color: var(--color-primary);
+}
+
+.destaque-content cite {
+  display: inline-block;
+  font-style: normal;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+/* ============================
+   Contato
+============================ */
+
+#contato {
+  padding: 80px 0 120px 0;
+}
+
+.contato-card {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+  padding: 60px 40px;
+  background:
+    radial-gradient(ellipse at top, rgba(168, 85, 247, 0.18) 0%, transparent 60%),
+    var(--color-surface);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.contato-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 4px;
+  background: var(--gradient-brand);
+  border-radius: 0 0 4px 4px;
+}
+
+.contato-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 22px;
+  background: var(--gradient-cta);
+  color: #1a0a05;
+  font-size: 32px;
+  margin-bottom: 24px;
+  box-shadow: 0 16px 36px rgba(251, 191, 36, 0.4);
+}
+
+.contato-card h2 {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #fff;
+  margin: 0 0 14px 0;
+}
+
+.contato-card p {
+  color: var(--color-text-dim);
+  font-size: 16px;
+  max-width: 440px;
+  margin: 0 auto 32px auto;
+}
+
+.contato-cta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ============================
+   Footer
+============================ */
+
+#footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: 22px 0;
+  background: var(--color-bg);
+}
+
+.footer-mini {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.footer-links {
+  display: flex;
+  gap: 8px;
+}
+
+.footer-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--color-text-dim);
+  transition: all 0.25s ease;
+}
+
+.footer-links a:hover {
+  background: var(--gradient-brand);
+  color: #fff;
+  transform: translateY(-2px);
+}
+
+.footer-links a i {
+  font-size: 16px;
+}
+
+/* ============================
+   Responsive
+============================ */
+
+@media (max-width: 768px) {
+  .navbar ul {
+    display: none;
+  }
+  .nav-toggle {
+    display: inline-flex;
+  }
+  #hero {
+    padding: 100px 0 60px 0;
+  }
+  .hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-cta a {
+    width: 100%;
+  }
+  .encontros-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .destaque-banner {
+    min-height: 320px;
+    padding: 60px 22px;
+  }
+  .contato-card {
+    padding: 44px 24px;
+  }
+  .contato-cta {
+    flex-direction: column;
+  }
+  .contato-cta a {
+    width: 100%;
+  }
+}
